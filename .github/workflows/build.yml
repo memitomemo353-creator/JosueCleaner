@@ -1,0 +1,23 @@
+name: Compilar JosueCleaner
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Configurar Java
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    - name: Configurar Gradle
+      uses: gradle/actions/setup-gradle@v3
+      with:
+        gradle-version: 8.12.1
+    - name: Compilar APK
+      run: gradle assembleDebug
+    - name: Subir APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: JosueCleaner-APK
+        path: "**/build/outputs/apk/debug/*.apk"
